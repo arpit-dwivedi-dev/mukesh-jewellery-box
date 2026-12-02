@@ -44,6 +44,25 @@ function Header() {
   useEffect(() => {
     setMenu(false)
   }, [pathname])
+  // Lock page scroll and allow Esc while the mobile menu is open
+  useEffect(() => {
+    if (!menu) return
+    const onKey = (e) => e.key === 'Escape' && setMenu(false)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menu])
+  // Close the menu if the screen grows to desktop width while it is open
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1121px)')
+    const on = (e) => e.matches && setMenu(false)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 10)
     on()
@@ -52,6 +71,7 @@ function Header() {
   }, [])
 
   return (
+    <>
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header__inner">
         <Logo />
@@ -75,7 +95,9 @@ function Header() {
           </button>
         </div>
       </div>
+    </header>
 
+      {/* Kept outside <header>: its backdrop-filter would otherwise trap this fixed panel inside the header strip */}
       <div className={`mobile-nav ${menu ? 'is-open' : ''}`} aria-hidden={!menu}>
         <div className="mobile-nav__backdrop" onClick={() => setMenu(false)} />
         <div className="mobile-nav__panel">
@@ -98,7 +120,7 @@ function Header() {
           </div>
         </div>
       </div>
-    </header>
+    </>
   )
 }
 
