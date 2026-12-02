@@ -27,7 +27,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # Site is served from the custom domain root (mukeshjewellerybox.com)
+          BASE_PATH: /
       # GitHub Pages has no SPA rewrites: serve the app for unknown paths too
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
