@@ -36,15 +36,18 @@ There is no payment gateway yet. The cart (saved in the browser) builds a pre-fi
 - **Colours & fonts**: CSS variables at the top of `src/styles.css`
 - **Hours logic** (Thursday closed, IST "Open now" badge): `src/utils/hours.js`
 
-## Hosting on GitHub Pages (demo)
+## Hosting on GitHub Pages
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site with the repo name as base path and publishes it to `https://<username>.github.io/<repo-name>/`. In the repo: **Settings → Pages → Source: GitHub Actions**.
+Live at **https://mukeshjewellerybox.com** (custom domain, HTTPS). Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it. Repo **Settings → Pages**: Source = GitHub Actions, Custom domain = `mukeshjewellerybox.com`.
+
+DNS (Spaceship, Spaceship nameservers): four `A` records on `@` → 185.199.108–111.153, four `AAAA` on `@` → 2606:50c0:8000–8003::153, `CNAME www` → `arpit-dwivedi-dev.github.io`, plus the `_github-pages-challenge-arpit-dwivedi-dev` TXT that keeps the domain verified on the GitHub account (don't delete it).
+
+If you later move to another host, set `BASE_PATH` in the workflow to match the URL path.
 
 Note: GitHub Pages' terms don't allow using it to run an online business, so treat this as a demo/preview link. For the real shop site, connect this repo to **Cloudflare Pages** (free, commercial use allowed): build command `npm run build`, output folder `dist`.
 
 ## Before going live
 
-1. Replace the domain `www.mukeshjewellerybox.com` in `index.html`, `public/robots.txt`, `public/sitemap.xml` with the real one.
 2. Hosting: on Netlify/Vercel, add an SPA rewrite so deep links work:
    - Netlify `public/_redirects`: `/*  /index.html  200`
    - Vercel `vercel.json`: `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
