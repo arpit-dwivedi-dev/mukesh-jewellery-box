@@ -20,14 +20,99 @@ import catBangle from '../assets/img/cat-bangle.jpg'
 import catOrganizer from '../assets/img/cat-organizer.jpg'
 import catCustom from '../assets/img/cat-custom.jpg'
 
+// Each category is also an SEO landing page at /<slug> (see src/seo/meta.js).
 export const CATEGORIES = [
-  { id: 'ring', name: 'Ring Boxes', blurb: 'Single & multi-ring velvet boxes', image: catRing },
-  { id: 'necklace', name: 'Necklace Boxes', blurb: 'Sets, chains & bridal necklaces', image: catNecklace },
-  { id: 'bangle', name: 'Bangle Boxes', blurb: 'Roll boxes for bridal bangles', image: catBangle },
-  { id: 'organizer', name: 'Organisers', blurb: 'Multi-compartment storage', image: catOrganizer },
-  { id: 'wooden', name: 'Wooden Boxes', blurb: 'Hand-finished wooden storage', image: woodMain },
-  { id: 'travel', name: 'Travel Cases', blurb: 'Zip cases for jewellery on the go', image: travelCompact },
-  { id: 'custom', name: 'Custom Boxes', blurb: 'Your logo, size & colour', image: catCustom },
+  {
+    id: 'ring',
+    slug: 'ring-boxes',
+    name: 'Ring Boxes',
+    blurb: 'Single, couple & custom ring boxes',
+    image: catRing,
+    h1: 'Ring Boxes & Custom Ring Boxes',
+    title: 'Ring Boxes & Custom Ring Boxes, Lucknow | Mukesh Jewellery Box',
+    description:
+      'Velvet ring boxes for engagements and gifting, plus custom ring boxes with your shop logo. Retail & wholesale from Chowk, Lucknow.',
+    intro:
+      'From a single engagement ring to couple rings and full ring collections — our velvet ring boxes keep every ring upright and safe. Jewellers order them as custom ring boxes with their shop name or logo foil-printed on the lid.',
+  },
+  {
+    id: 'necklace',
+    slug: 'necklace-boxes',
+    name: 'Necklace Boxes',
+    blurb: 'Sets, chains & bridal necklaces',
+    image: catNecklace,
+    h1: 'Necklace Boxes – Velvet & Bridal',
+    title: 'Velvet & Bridal Necklace Boxes | Mukesh Jewellery Box',
+    description:
+      'Velvet necklace boxes for chains, sets and heavy bridal necklaces. Flat, long and royal styles in Chowk, Lucknow — retail and wholesale.',
+    intro:
+      'Flat boxes for heavy bridal sets, slim cases for chains and long necklaces, and rich velvet finishes that make gold and diamonds stand out — for your own collection or your showroom counter.',
+  },
+  {
+    id: 'bangle',
+    slug: 'bridal-bangle-boxes',
+    name: 'Bangle Boxes',
+    blurb: 'Roll boxes for bridal bangles',
+    image: catBangle,
+    h1: 'Bridal Bangle Boxes',
+    title: 'Bridal Bangle Boxes – Velvet Roll Boxes | Mukesh Jewellery Box',
+    description:
+      'Bridal bangle boxes with velvet rolls that keep bangles and kadas upright and scratch-free. Single and double roll, from Chowk, Lucknow.',
+    intro:
+      'A bridal bangle box keeps every bangle and kada on a soft velvet roll — no scratches, no tangles, easy to carry to the wedding. Choose a single roll for everyday sets or a double roll for a full bridal trousseau.',
+  },
+  {
+    id: 'organizer',
+    slug: 'velvet-jewellery-boxes',
+    name: 'Velvet Jewellery Boxes',
+    blurb: 'Multi-compartment velvet storage',
+    image: catOrganizer,
+    h1: 'Velvet Jewellery Boxes & Organisers',
+    title: 'Velvet Jewellery Boxes & Organisers | Mukesh Jewellery Box',
+    description:
+      'Velvet jewellery boxes with multiple compartments for rings, earrings and chains. Maroon, black, blush and ivory finishes. Shop in Chowk, Lucknow.',
+    intro:
+      'Soft velvet, neat compartments and a lid that closes firmly — a velvet jewellery box keeps your everyday pieces sorted and dust-free. Pick a 12-slot organiser for earrings and rings, or a large box for a growing collection.',
+  },
+  {
+    id: 'wooden',
+    slug: 'wooden-jewellery-boxes',
+    name: 'Wooden Jewellery Boxes',
+    blurb: 'Wooden ornament storage',
+    image: woodMain,
+    h1: 'Wooden Jewellery Boxes – Wooden Ornament Storage',
+    title: 'Wooden Ornament Storage & Jewellery Boxes | Mukesh Jewellery Box',
+    description:
+      'Hand-finished wooden jewellery boxes and wooden ornament storage with velvet-lined compartments, ring rolls and glass tops. Chowk, Lucknow.',
+    intro:
+      'Wooden ornament storage that lasts for years: hand-finished wooden boxes with velvet-lined compartments, ring rolls and glass-top lids. A lasting gift for weddings and anniversaries.',
+  },
+  {
+    id: 'travel',
+    slug: 'travel-jewellery-cases',
+    name: 'Travel Cases',
+    blurb: 'Zip cases for jewellery on the go',
+    image: travelCompact,
+    h1: 'Travel Jewellery Cases',
+    title: 'Travel Jewellery Cases & Organisers | Mukesh Jewellery Box',
+    description:
+      'Compact zip-around travel jewellery cases with ring rolls, earring slots and necklace hooks. Shop in Chowk, Lucknow.',
+    intro:
+      'Zip-around cases with ring rolls, earring panels and necklace hooks — so your jewellery travels safely to weddings, trips and functions.',
+  },
+  {
+    id: 'custom',
+    slug: 'custom-jewellery-boxes',
+    name: 'Custom Boxes',
+    blurb: 'Your logo, size & colour',
+    image: catCustom,
+    h1: 'Custom Jewellery Boxes with Your Logo',
+    title: 'Custom Jewellery Boxes with Logo | Mukesh Jewellery Box',
+    description:
+      'Custom jewellery boxes with your logo, size and colour for jewellers, retailers and weddings. Bulk orders from Chowk, Lucknow.',
+    intro:
+      'Your shop name in gold foil, your colours, your sizes. We make custom jewellery boxes, custom ring boxes and display boxes in bulk for jewellers, retailers and wedding gifting.',
+  },
 ]
 
 export const MATERIALS = ['Velvet', 'Wood', 'Leatherette', 'Fabric']
@@ -56,7 +141,7 @@ export const PRODUCTS = [
     badge: 'Bestseller',
     featured: true,
     description:
-      'A hand-finished wooden jewellery box with ring rolls and multiple velvet-lined compartments — keeps rings, earrings and chains organised, safe and dust-free. A lasting gift for weddings and anniversaries.',
+      'A hand-finished wooden jewellery box with ring rolls and multiple velvet-lined compartments — wooden ornament storage that keeps rings, earrings and chains organised, safe and dust-free. A lasting gift for weddings and anniversaries.',
     specs: {
       Material: 'High-quality wood',
       'Outer size': '25 × 18 × 9 cm (L × W × H)',
@@ -75,7 +160,8 @@ export const PRODUCTS = [
     price: 299,
     images: [ringVelvet],
     featured: true,
-    description: 'A rounded maroon velvet ring box with a cushioned slot — made for engagements, proposals and gifting.',
+    description:
+      'A rounded maroon velvet ring box with a cushioned slot — made for engagements, proposals and gifting. Available as a custom ring box with your logo for bulk orders.',
     specs: { Material: 'Velvet', Insert: 'Single ring slot', Use: 'Engagement & gifting' },
   },
   {
@@ -86,7 +172,8 @@ export const PRODUCTS = [
     color: 'Maroon',
     price: 449,
     images: [catRing],
-    description: 'Velvet box with ring rolls that hold several rings neatly — ideal for couple rings or a small collection.',
+    description:
+      'Velvet ring box with ring rolls that hold several rings neatly — ideal for couple rings, a small collection or a jeweller’s counter.',
     specs: { Material: 'Velvet', Insert: 'Ring rolls', Use: 'Storage & display' },
   },
   {
@@ -125,37 +212,37 @@ export const PRODUCTS = [
   },
   {
     id: 'bangle-box-roll',
-    name: 'Bangle Box with Roll',
+    name: 'Velvet Bangle Box with Roll',
     category: 'bangle',
     material: 'Velvet',
     color: 'Maroon',
     price: 649,
     images: [catBangle],
     featured: true,
-    description: 'Velvet roll box that keeps bangles upright and scratch-free. A classic for bridal bangles.',
+    description: 'A velvet bridal bangle box with a single roll that keeps bangles upright and scratch-free.',
     specs: { Material: 'Velvet', Insert: 'Single bangle roll', Use: 'Bridal bangles' },
   },
   {
     id: 'bangle-box-double-roll',
-    name: 'Double-Roll Bangle Box',
+    name: 'Bridal Bangle Box – Double Roll',
     category: 'bangle',
     material: 'Velvet',
     color: 'Maroon',
     price: 1199,
     images: [bangleDouble],
-    description: 'Two velvet rolls in one deep box for a full bridal set of bangles and kadas.',
+    description: 'Two velvet rolls in one deep bridal bangle box — room for a full bridal set of bangles and kadas.',
     specs: { Material: 'Velvet', Insert: 'Two bangle rolls', Use: 'Bridal sets' },
   },
   {
     id: 'multi-compartment-organizer',
-    name: 'Multi-Compartment Organiser',
+    name: 'Velvet Jewellery Box – 12 Compartments',
     category: 'organizer',
     material: 'Velvet',
     color: 'Maroon',
     price: 999,
     images: [catOrganizer],
     featured: true,
-    description: 'Twelve neat sections for earrings, rings and small pieces — your everyday jewellery, sorted.',
+    description: 'A velvet jewellery box with twelve neat sections for earrings, rings and small pieces — your everyday jewellery, sorted.',
     specs: { Material: 'Velvet', Compartments: '12', Lining: 'Cream' },
   },
   {
@@ -193,14 +280,14 @@ export const PRODUCTS = [
   },
   {
     id: 'lock-top-storage-box',
-    name: 'Lock-Top Jewellery Storage Box',
+    name: 'Custom Logo Jewellery Box – Lock Top',
     category: 'custom',
     material: 'Velvet',
     color: 'Maroon',
     price: 1299,
     images: [catCustom],
     featured: true,
-    description: 'A sturdy maroon velvet storage box with a gold lock — available with your shop logo for bulk orders.',
+    description: 'A sturdy maroon velvet jewellery box with a gold lock — made with your shop logo, colour and size for bulk orders.',
     specs: { Material: 'Velvet', Closure: 'Gold lock', Customisable: 'Logo, size & colour' },
   },
   {
@@ -211,7 +298,7 @@ export const PRODUCTS = [
     color: 'Brown',
     price: 2499,
     images: [woodGlass],
-    description: 'Glass-top wooden display box with eight velvet sections — see your collection at a glance.',
+    description: 'Glass-top wooden display box with eight velvet sections — wooden ornament storage that shows your collection at a glance. Also used as a jewellery display box on shop counters.',
     specs: { Material: 'Wood + glass', Compartments: '8', Lining: 'Velvet' },
   },
   {
@@ -222,7 +309,7 @@ export const PRODUCTS = [
     color: 'Brown',
     price: 2799,
     images: [wood9],
-    description: 'Walnut-finish wooden box with a glass lid and nine sections. Good for watches, bangles and sets.',
+    description: 'Walnut-finish wooden jewellery box with a glass lid and nine sections — wooden ornament storage for watches, bangles and sets.',
     specs: { Material: 'Wood + glass', Compartments: '9', Finish: 'Walnut' },
   },
   {
@@ -262,3 +349,5 @@ export const PRODUCTS = [
 
 export const getProduct = (id) => PRODUCTS.find((p) => p.id === id)
 export const getCategory = (id) => CATEGORIES.find((c) => c.id === id)
+export const getCategoryBySlug = (slug) => CATEGORIES.find((c) => c.slug === slug)
+export const categoryPath = (id) => '/' + (getCategory(id)?.slug || 'collection')
