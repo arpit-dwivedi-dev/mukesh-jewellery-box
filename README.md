@@ -7,9 +7,17 @@ Premium website for **Mukesh Jewellery Box**, Kamla Nehru Marg (above Kotak Mahi
 ```bash
 npm install
 npm run dev        # local dev server → http://localhost:5173
-npm run build      # production build → dist/  (deploy this folder)
+npm run build      # production build + prerender → dist/  (deploy this folder)
 npm run preview    # preview the production build
 ```
+
+## SEO
+
+- **Prerendered pages:** `npm run build` renders every route to its own HTML file (`scripts/prerender.mjs`), so search engines get the full content, title, description, canonical URL and structured data without running JavaScript. It also writes `404.html` and `sitemap.xml`.
+- **Page titles, descriptions & schema** live in `src/seo/meta.js` (one place for every page). Category landing pages (`/ring-boxes`, `/bridal-bangle-boxes`, `/velvet-jewellery-boxes`, `/wooden-jewellery-boxes`, …) take their copy from `CATEGORIES` in `src/data/products.js`; FAQs are in `src/data/faqs.js`.
+- **Keyword map:** local (“jewellery box shop in Chowk Lucknow”, “Mukesh Jewellery Box Lucknow”) → home, `/jewellery-box-shop-chowk-lucknow`, contact · product (“velvet jewellery box”, “bridal bangle box”, “wooden ornament storage”, “custom ring box”) → category & product pages · B2B (“bulk jewellery packaging suppliers Lucknow”, “wholesale jewellery boxes Chowk”, “wedding return-gift boxes”, “jewellery display boxes”) → `/bulk-orders`.
+- **Structured data:** Store + WebSite (every page), Product, BreadcrumbList, ItemList and FAQPage where relevant.
+- Adding a product or category: add it to `src/data/products.js` and rebuild — its page, meta, schema and sitemap entry are generated automatically.
 
 `npm run build:single` makes one self-contained `dist-single/index.html` (hash URLs). Use it only for quick previews.
 
