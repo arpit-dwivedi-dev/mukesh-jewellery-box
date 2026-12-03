@@ -10,32 +10,10 @@ import { HoursTable, MapCard } from '../components/StoreBlocks'
 import { CATEGORIES, PRODUCTS, getProduct } from '../data/products'
 import { BUSINESS, formatINR, waLink } from '../data/business'
 import { useCart } from '../context/CartContext'
-import { useSeo } from '../hooks/useSeo'
-
-const FAQ = [
-  {
-    q: 'Where is the Mukesh Jewellery Box shop in Chowk, Lucknow?',
-    a: 'We are on Kamla Nehru Marg, above Kotak Mahindra Bank, Chowk, Lucknow – 226003. Tap “Get directions” for Google Maps.',
-  },
-  {
-    q: 'What are your shop timings?',
-    a: 'We are open every day from 11:00 AM to 10:00 PM. The shop stays closed on Thursdays.',
-  },
-  {
-    q: 'Do you sell jewellery boxes wholesale or in bulk?',
-    a: 'Yes. We supply jewellers, retailers and families planning weddings — in bulk, with your logo, size and colour. Send us your requirement on WhatsApp for a quote.',
-  },
-  {
-    q: 'Can I order without visiting the shop?',
-    a: 'Yes. Add items to your cart and tap “Order on WhatsApp”, or call us. We’ll confirm availability, delivery and payment with you.',
-  },
-]
+import { HOME_FAQ } from '../data/faqs'
+import { LOCAL_PATH } from '../seo/meta'
 
 export default function Home() {
-  useSeo(
-    'Mukesh Jewellery Box | Jewellery Box Shop in Chowk, Lucknow – Since 1998',
-    'Premium velvet, wooden and custom jewellery boxes in Chowk, Lucknow. Ring, necklace & bangle boxes, organisers and bulk jewellery packaging – retail & wholesale since 1998.',
-  )
   const { add } = useCart()
   const featured = PRODUCTS.filter((p) => p.featured && p.category !== 'wooden').slice(0, 5)
   const spotlight = getProduct('premium-wooden-jewellery-box')
@@ -47,13 +25,15 @@ export default function Home() {
         <div className="hero__pattern" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="hero__copy">
-            <span className="eyebrow eyebrow--gold">Chowk, Lucknow · Since {BUSINESS.since}</span>
-            <h1>
-              Where every jewel <em>finds its home.</em>
+            <h1 className="eyebrow eyebrow--gold hero__kicker">
+              Jewellery box shop in Chowk, Lucknow · Since {BUSINESS.since}
             </h1>
+            <p className="hero__title">
+              Where every jewel <em>finds its home.</em>
+            </p>
             <p className="hero__lead">
-              Velvet, wooden and custom jewellery boxes — crafted to protect what matters and presented the way fine
-              jewellery deserves. For your dresser, your shop counter, and every wedding in between.
+              Velvet jewellery boxes, bridal bangle boxes, wooden ornament storage and custom ring boxes — crafted to
+              protect what matters. For your dresser, your shop counter, and every wedding in between.
             </p>
             <div className="hero__cta">
               <Link to="/collection" className="btn btn--gold btn--lg">
@@ -113,8 +93,8 @@ export default function Home() {
           <SectionTitle eyebrow="Shop by category" title="A box for every jewel" sub="From a single engagement ring to a full bridal trousseau." />
           <div className="cats">
             {[...CATEGORIES].sort((a, b) => (b.id === 'wooden') - (a.id === 'wooden')).map((c, i) => (
-              <Link key={c.id} to={`/collection?category=${c.id}`} className={`cat reveal ${i === 0 ? 'cat--wide' : ''}`}>
-                <img src={c.image} alt={c.name} loading="lazy" />
+              <Link key={c.id} to={`/${c.slug}`} className={`cat reveal ${i === 0 ? 'cat--wide' : ''}`}>
+                <img src={c.image} alt={`${c.h1.split(' – ')[0]} – Mukesh Jewellery Box, Lucknow`} loading="lazy" />
                 <span className="cat__label">
                   <strong>{c.name}</strong>
                   <small>{c.blurb}</small>
@@ -178,11 +158,11 @@ export default function Home() {
       <section className="bulk-band">
         <div className="container bulk-band__inner">
           <div className="bulk-band__copy reveal">
-            <span className="eyebrow eyebrow--gold">For jewellers, retailers & weddings</span>
+            <span className="eyebrow eyebrow--gold">Wholesale jewellery boxes in Chowk</span>
             <h2>Bulk jewellery packaging, made in your name.</h2>
             <p>
-              Display boxes for your counter, branded packaging for your customers, and wedding return-gift boxes — in the
-              quantities, colours and sizes you need.
+              Jewellery display boxes for your counter, custom logo boxes for your customers, and wedding return-gift
+              boxes — from Lucknow’s trusted bulk jewellery packaging suppliers, in the quantities, colours and sizes you need.
             </p>
             <div className="bulk-band__points">
               <span><Package size={18} /> Logo printing & foil</span>
@@ -212,7 +192,11 @@ export default function Home() {
       {/* VISIT */}
       <section className="section">
         <div className="container">
-          <SectionTitle eyebrow="Visit our store" title="Find us in the heart of Chowk" sub="See, touch and choose in person — our full range is on display at the shop." />
+          <SectionTitle
+            eyebrow="Visit our store"
+            title="Jewellery box shop in Chowk, Lucknow"
+            sub="See, touch and choose in person — our full range is on display at the shop on Kamla Nehru Marg."
+          />
           <div className="visit">
             <div className="visit__left">
             <div className="visit__photo reveal">
@@ -234,9 +218,9 @@ export default function Home() {
                 <a href={BUSINESS.phoneHref} className="btn btn--primary">
                   <Phone size={18} /> {BUSINESS.phoneDisplay}
                 </a>
-                <a href={BUSINESS.mapsLink} target="_blank" rel="noreferrer" className="btn btn--ghost">
-                  Directions <ArrowRight size={16} />
-                </a>
+                <Link to={LOCAL_PATH} className="btn btn--ghost">
+                  How to reach <ArrowRight size={16} />
+                </Link>
               </div>
             </div>
             </div>
@@ -252,7 +236,7 @@ export default function Home() {
         <div className="container container--narrow">
           <SectionTitle eyebrow="Good to know" title="Frequently asked questions" />
           <div className="faq">
-            {FAQ.map((f) => (
+            {HOME_FAQ.map((f) => (
               <details key={f.q} className="faq__item reveal">
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>

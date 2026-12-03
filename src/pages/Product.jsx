@@ -3,10 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import { ChevronRight, Gift, Minus, Phone, Plus, ShieldCheck, ShoppingBag, Store, Truck } from 'lucide-react'
 import { WhatsAppIcon, SectionTitle } from '../components/Brand'
 import ProductCard from '../components/ProductCard'
-import { PRODUCTS, getCategory, getProduct } from '../data/products'
+import { PRODUCTS, categoryPath, getCategory, getProduct } from '../data/products'
 import { BUSINESS, formatINR, waLink } from '../data/business'
 import { useCart } from '../context/CartContext'
-import { useSeo } from '../hooks/useSeo'
 import NotFound from './NotFound'
 
 export default function Product() {
@@ -23,10 +22,6 @@ export default function Product() {
     setTab('details')
   }, [id])
 
-  useSeo(
-    product ? `${product.name} – Mukesh Jewellery Box, Lucknow` : 'Product not found – Mukesh Jewellery Box',
-    product?.description,
-  )
   if (!product) return <NotFound />
 
   const cat = getCategory(product.category)
@@ -41,7 +36,7 @@ export default function Product() {
         <div className="container">
           <nav className="crumbs crumbs--dark" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <ChevronRight size={14} />
-            <Link to={`/collection?category=${product.category}`}>{cat?.name}</Link> <ChevronRight size={14} />
+            <Link to={categoryPath(product.category)}>{cat?.name}</Link> <ChevronRight size={14} />
             <span>{product.name}</span>
           </nav>
 
@@ -137,8 +132,9 @@ export default function Product() {
                   )}
                   {tab === 'bulk' && (
                     <p>
-                      Need this box in quantity, in a different colour, or with your shop’s logo? We make it for jewellers,
-                      retailers and weddings. <Link to="/bulk-orders">Request a bulk quote →</Link>
+                      Need this box in quantity, in a different colour, or with your shop’s logo? As bulk jewellery
+                      packaging suppliers in Lucknow we make custom jewellery boxes for jewellers, retailers and wedding
+                      return gifts. <Link to="/bulk-orders">Request a bulk quote →</Link>
                     </p>
                   )}
                 </div>

@@ -5,13 +5,9 @@ import storefront from '../assets/img/storefront.jpg'
 import storeInterior from '../assets/img/store-interior.jpg'
 import { SectionTitle } from '../components/Brand'
 import { BUSINESS } from '../data/business'
-import { useSeo } from '../hooks/useSeo'
+import { LOCAL_PATH } from '../seo/meta'
 
 export default function About() {
-  useSeo(
-    'About Mukesh Jewellery Box – Jewellery Box Shop in Chowk, Lucknow Since 1998',
-    'Mukesh Jewellery Box has served Chowk, Lucknow since 1998 with jewellery boxes, cases, trays and storage – for families, jewellers and retailers.',
-  )
   const years = new Date().getFullYear() - BUSINESS.since
   return (
     <>
@@ -21,7 +17,7 @@ export default function About() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <ChevronRight size={14} /> <span>About</span>
           </nav>
-          <h1>About Us</h1>
+          <h1>About Mukesh Jewellery Box</h1>
           <p>A Chowk institution for jewellery boxes since {BUSINESS.since}.</p>
         </div>
       </section>
@@ -41,8 +37,8 @@ export default function About() {
                 valuables organised, protected and beautifully presented.
               </p>
               <p>
-                From a single velvet ring box to bulk orders with your shop’s logo, we serve retail and wholesale
-                customers under one roof.
+                From a single velvet ring box to bulk orders with your shop’s logo, Mukesh Jewellery Box Lucknow serves
+                retail and wholesale customers under one roof. <Link to={LOCAL_PATH}>Visit our Chowk shop →</Link>
               </p>
             </div>
             <div className="stats">

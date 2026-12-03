@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useSeo } from '../hooks/useSeo'
 
 export default function NotFound() {
-  useSeo('Page not found – Mukesh Jewellery Box')
   return (
     <section className="section">
       <div className="container container--narrow notfound">

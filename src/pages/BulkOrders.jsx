@@ -7,8 +7,9 @@ import black12 from '../assets/img/p-black-12.jpg'
 import woodGlass from '../assets/img/p-wood-glass.jpg'
 import catNecklace from '../assets/img/cat-necklace.jpg'
 import { SectionTitle, WhatsAppIcon } from '../components/Brand'
+import { BULK_FAQ } from '../data/faqs'
+import { categoryPath } from '../data/products'
 import { BUSINESS, waLink } from '../data/business'
-import { useSeo } from '../hooks/useSeo'
 
 const AUDIENCES = [
   { icon: Gem, t: 'Jewellers & showrooms', s: 'Branded boxes your customers take home, in every size you sell.' },
@@ -30,10 +31,6 @@ const STEPS = [
 ]
 
 export default function BulkOrders() {
-  useSeo(
-    'Bulk Jewellery Packaging Suppliers in Lucknow | Wholesale & Custom Boxes – Mukesh Jewellery Box',
-    'Wholesale jewellery boxes in Chowk, Lucknow: custom logo boxes for jewellers, jewellery display boxes and wedding return-gift boxes in bulk. Get a quote on WhatsApp.',
-  )
   const [f, setF] = useState({ name: '', business: '', phone: '', type: 'Ring boxes', qty: '', logo: 'Yes', notes: '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
@@ -56,8 +53,8 @@ export default function BulkOrders() {
             <Link to="/">Home</Link> <ChevronRight size={14} /> <span>Bulk & Custom</span>
           </nav>
           <span className="eyebrow eyebrow--gold">Wholesale · Custom · Display</span>
-          <h1>Bulk jewellery packaging, from Chowk, Lucknow</h1>
-          <p>Custom logo boxes for jewellers, display boxes for showrooms and return-gift boxes for weddings.</p>
+          <h1>Bulk Jewellery Packaging Suppliers in Lucknow</h1>
+          <p>Wholesale jewellery boxes from Chowk, custom logo boxes for jewellers, jewellery display boxes for showrooms and wedding return-gift boxes.</p>
           <div className="hero__cta">
             <a href="#quote" className="btn btn--gold btn--lg">Request a quote</a>
             <a href={BUSINESS.phoneHref} className="btn btn--outline-light btn--lg"><Phone size={18} /> Call now</a>
@@ -101,6 +98,49 @@ export default function BulkOrders() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionTitle eyebrow="What we supply" title="Wholesale jewellery boxes, gift boxes & display boxes" />
+          <div className="usecases">
+            <article id="wholesale" className="usecase reveal">
+              <img src={black12} alt="Wholesale velvet jewellery boxes in Chowk, Lucknow" loading="lazy" />
+              <div>
+                <h3>Wholesale jewellery boxes in Chowk</h3>
+                <p>
+                  Ring boxes, necklace boxes, bridal bangle boxes and velvet organisers at wholesale rates for jewellers and
+                  retailers in Chowk and across Lucknow. Mix sizes and colours in one order, and restock as you sell.
+                </p>
+                <Link to="/collection" className="link-arrow">See the range →</Link>
+              </div>
+            </article>
+            <article id="return-gifts" className="usecase reveal">
+              <img src={catNecklace} alt="Velvet wedding return-gift boxes" loading="lazy" />
+              <div>
+                <h3>Wedding return-gift boxes</h3>
+                <p>
+                  Elegant velvet boxes for wedding return gifts, shagun and trousseau packing — with names or initials if
+                  you like. Tell us the quantity and the date, and we will plan the order around your function.
+                </p>
+                <a href={waLink('Hello, I need wedding return-gift boxes. Quantity: , Date: ')} target="_blank" rel="noreferrer" className="link-arrow">
+                  Ask on WhatsApp →
+                </a>
+              </div>
+            </article>
+            <article id="display" className="usecase reveal">
+              <img src={woodGlass} alt="Glass-top jewellery display box for showrooms" loading="lazy" />
+              <div>
+                <h3>Jewellery display boxes for showrooms</h3>
+                <p>
+                  Counter trays, glass-top display boxes and set boxes that present rings, sets and bangles at their best —
+                  in finishes that match your showroom.
+                </p>
+                <Link to={categoryPath('custom')} className="link-arrow">Custom jewellery boxes →</Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -173,6 +213,20 @@ export default function BulkOrders() {
             </button>
             <p className="form__note"><BadgeCheck size={14} /> Your details go only to {BUSINESS.name}.</p>
           </form>
+        </div>
+      </section>
+
+      <section className="section section--tint">
+        <div className="container container--narrow">
+          <SectionTitle eyebrow="Bulk orders" title="Questions jewellers ask us" />
+          <div className="faq">
+            {BULK_FAQ.map((f) => (
+              <details key={f.q} className="faq__item reveal">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </>

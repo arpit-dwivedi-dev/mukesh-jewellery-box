@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react'
 import bannerImg from '../assets/img/collection-hero.jpg'
 import ProductCard from '../components/ProductCard'
-import { CATEGORIES, COLORS, MATERIALS, PRODUCTS, getCategory } from '../data/products'
-import { useSeo } from '../hooks/useSeo'
+import { CATEGORIES, COLORS, MATERIALS, PRODUCTS, categoryPath, getCategory } from '../data/products'
 
 const SORTS = {
   featured: { label: 'Featured', fn: (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) },
@@ -14,9 +13,11 @@ const SORTS = {
 }
 const MAX = 3000
 
-export default function Collection() {
-  const [params, setParams] = useSearchParams()
-  const category = params.get('category') || ''
+// `categoryId` is set when this renders as a category landing page (e.g. /bridal-bangle-boxes).
+export default function Collection({ categoryId = '' }) {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const category = categoryId
   const [q, setQ] = useState('')
   const [materials, setMaterials] = useState([])
   const [colors, setColors] = useState([])
@@ -25,21 +26,10 @@ export default function Collection() {
   const [showFilters, setShowFilters] = useState(false)
 
   const cat = getCategory(category)
-  useSeo(
-    cat
-      ? `${cat.name} – Mukesh Jewellery Box, Chowk Lucknow`
-      : 'Jewellery Box Collection – Velvet, Wooden & Custom Boxes | Mukesh Jewellery Box',
-    'Browse ring boxes, necklace boxes, bridal bangle boxes, velvet organisers, wooden ornament storage and travel cases from Mukesh Jewellery Box, Chowk, Lucknow.',
-  )
 
   const toggle = (list, set, v) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
-  const setCategory = (id) => {
-    const next = new URLSearchParams(params)
-    id ? next.set('category', id) : next.delete('category')
-    setParams(next, { replace: true })
-  }
   const clearAll = () => {
-    setCategory('')
+    if (category) navigate('/collection')
     setMaterials([])
     setColors([])
     setMaxPrice(MAX)
@@ -61,6 +51,10 @@ export default function Collection() {
   const countFor = (id) => PRODUCTS.filter((p) => p.category === id).length
   const activeCount = (category ? 1 : 0) + materials.length + colors.length + (maxPrice < MAX ? 1 : 0)
 
+  // Old links like /collection?category=bangle move to the keyword URL
+  const legacy = params.get('category')
+  if (!categoryId && legacy && getCategory(legacy)) return <Navigate to={categoryPath(legacy)} replace />
+
   return (
     <>
       <section className="page-hero">
@@ -70,29 +64,40 @@ export default function Collection() {
             <Link to="/">Home</Link> <ChevronRight size={14} />
             {cat ? (
               <>
-                <Link to="/collection">Collection</Link> <ChevronRight size={14} /> <span>{cat.name}</span>
+                <Link to="/collection">All Jewellery Boxes</Link> <ChevronRight size={14} /> <span>{cat.name}</span>
               </>
             ) : (
-              <span>Collection</span>
+              <span>All Jewellery Boxes</span>
             )}
           </nav>
-          <h1>{cat ? cat.name : 'Jewellery Box Collection'}</h1>
-          <p>{cat ? cat.blurb : 'Elegant · Durable · Customisable'}</p>
+          <h1>{cat ? cat.h1 : 'All Jewellery Boxes'}</h1>
+          <p>{cat ? cat.blurb : 'Velvet · Wooden · Bridal · Custom'}</p>
         </div>
       </section>
 
       <section className="section section--tight">
         <div className="container">
-          <div className="chips" role="tablist" aria-label="Categories">
-            <button className={`chip ${!category ? 'is-active' : ''}`} onClick={() => setCategory('')}>
+          <p className="cat-intro">
+            {cat
+              ? cat.intro
+              : 'Every jewellery box we stock at our Chowk, Lucknow shop — velvet jewellery boxes, bridal bangle boxes, necklace and ring boxes, wooden ornament storage and travel cases.'}{' '}
+            <Link to="/bulk-orders">Need them in bulk or with your logo?</Link>
+          </p>
+          <nav className="chips" aria-label="Jewellery box categories">
+            <Link to="/collection" className={`chip ${!category ? 'is-active' : ''}`} aria-current={!category ? 'page' : undefined}>
               All <span>{PRODUCTS.length}</span>
-            </button>
+            </Link>
             {CATEGORIES.map((c) => (
-              <button key={c.id} className={`chip ${category === c.id ? 'is-active' : ''}`} onClick={() => setCategory(c.id)}>
+              <Link
+                key={c.id}
+                to={`/${c.slug}`}
+                className={`chip ${category === c.id ? 'is-active' : ''}`}
+                aria-current={category === c.id ? 'page' : undefined}
+              >
                 {c.name} <span>{countFor(c.id)}</span>
-              </button>
+              </Link>
             ))}
-          </div>
+          </nav>
 
           <div className="shop">
             <aside className={`filters ${showFilters ? 'is-open' : ''}`}>

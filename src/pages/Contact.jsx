@@ -6,13 +6,9 @@ import { WhatsAppIcon } from '../components/Brand'
 import OpenStatus from '../components/OpenStatus'
 import { HoursTable, MapCard } from '../components/StoreBlocks'
 import { BUSINESS, waLink } from '../data/business'
-import { useSeo } from '../hooks/useSeo'
+import { LOCAL_PATH } from '../seo/meta'
 
 export default function Contact() {
-  useSeo(
-    'Contact Mukesh Jewellery Box – Kamla Nehru Marg, Chowk, Lucknow',
-    'Visit Mukesh Jewellery Box on Kamla Nehru Marg, above Kotak Mahindra Bank, Chowk, Lucknow 226003. Open 11 AM – 10 PM, closed Thursdays. Call +91 94151 50970.',
-  )
   const [f, setF] = useState({ name: '', phone: '', subject: '', message: '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const submit = (e) => {
@@ -95,7 +91,7 @@ export default function Contact() {
             <div className="reveal">
               <MapCard />
               <p className="landmark">
-                <MapPin size={15} /> <span>Landmark: <strong>above Kotak Mahindra Bank</strong>, Kamla Nehru Marg, Chowk</span>
+                <MapPin size={15} /> <span>Landmark: <strong>above Kotak Mahindra Bank</strong>, Kamla Nehru Marg, Chowk. <Link to={LOCAL_PATH}>How to reach the shop →</Link></span>
               </p>
             </div>
           </div>
