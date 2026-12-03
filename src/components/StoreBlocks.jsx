@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { MapPin, Navigation } from 'lucide-react'
 import { BUSINESS } from '../data/business'
 import { WEEK, todayIndexIST } from '../utils/hours'
@@ -10,7 +11,7 @@ export function MapCard() {
         <span>Kamla Nehru Marg, Chowk</span>
       </div>
       <iframe
-        title="Mukesh Jewellery Box on Google Maps"
+        title="Map: Mukesh Jewellery Box, Kamla Nehru Marg, Chowk, Lucknow"
         src={BUSINESS.mapsEmbed}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
@@ -23,7 +24,8 @@ export function MapCard() {
 }
 
 export function HoursTable() {
-  const today = todayIndexIST()
+  const [today, setToday] = useState(-1) // set after mount (keeps prerendered HTML stable)
+  useEffect(() => setToday(todayIndexIST()), [])
   return (
     <ul className="hours">
       {WEEK.map((d) => (

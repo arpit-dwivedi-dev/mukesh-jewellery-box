@@ -7,6 +7,8 @@ import { useCart } from '../context/CartContext'
 import { BUSINESS, waLink } from '../data/business'
 import { CATEGORIES } from '../data/products'
 import { useReveal } from '../hooks/useReveal'
+import { applyMeta } from '../hooks/useSeo'
+import { getMeta, LOCAL_PATH } from '../seo/meta'
 import OpenStatus from './OpenStatus'
 
 const NAV = [
@@ -141,17 +143,21 @@ function Footer() {
           <ul>
             {CATEGORIES.map((c) => (
               <li key={c.id}>
-                <Link to={`/collection?category=${c.id}`}>{c.name}</Link>
+                <Link to={`/${c.slug}`}>{c.h1.split(' – ')[0]}</Link>
               </li>
             ))}
+            <li><Link to="/collection">All Jewellery Boxes</Link></li>
           </ul>
         </div>
         <div>
           <h4>Company</h4>
           <ul>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/bulk-orders">Wholesale & Bulk Orders</Link></li>
-            <li><Link to="/bulk-orders">Custom Logo Boxes</Link></li>
+            <li><Link to="/about">About Mukesh Jewellery Box</Link></li>
+            <li><Link to="/bulk-orders">Bulk Jewellery Packaging</Link></li>
+            <li><Link to="/bulk-orders#wholesale">Wholesale Jewellery Boxes</Link></li>
+            <li><Link to="/bulk-orders#return-gifts">Wedding Return-Gift Boxes</Link></li>
+            <li><Link to="/bulk-orders#display">Jewellery Display Boxes</Link></li>
+            <li><Link to={LOCAL_PATH}>Jewellery Box Shop in Chowk</Link></li>
             <li><Link to="/contact">Contact & Directions</Link></li>
           </ul>
         </div>
@@ -200,9 +206,15 @@ function FloatingWhatsApp() {
 }
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    window.scrollTo({ top: 0 })
+    // Jump to an in-page section (e.g. /bulk-orders#display), otherwise start at the top
+    const el = hash && document.getElementById(hash.slice(1))
+    if (el) el.scrollIntoView()
+    else window.scrollTo({ top: 0 })
+  }, [pathname, hash])
+  useEffect(() => {
+    applyMeta(getMeta(pathname))
   }, [pathname])
   useReveal()
   return (
