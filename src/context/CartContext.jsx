@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getProduct } from '../data/products'
 import { BUSINESS, formatINR, waLink } from '../data/business'
 
@@ -15,10 +15,19 @@ function load() {
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(load) // [{ id, qty }]
+  // Start empty so prerendered HTML and the first browser render match; load the saved cart after mount.
+  const [items, setItems] = useState([]) // [{ id, qty }]
   const [open, setOpen] = useState(false)
+  const loaded = useRef(false)
 
   useEffect(() => {
+    const saved = load()
+    if (saved.length) setItems(saved)
+    loaded.current = true
+  }, [])
+
+  useEffect(() => {
+    if (!loaded.current) return
     try {
       localStorage.setItem(KEY, JSON.stringify(items))
     } catch {
